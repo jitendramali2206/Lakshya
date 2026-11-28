@@ -8,10 +8,10 @@
 </head>
 <body>
 
-  <!-- Floating Navigation Bar -->
-  <div class="nav-wrapper">
+  <!-- Floating Glass Navbar -->
+  <div class="nav-wrap">
     <header class="navbar">
-      <a href="index.html" class="logo">LAKSHYA<span>//</span></a>
+      <a href="index.html" class="logo">LAKSHYA<span>.</span></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="events.html" class="active">Events</a>
@@ -21,109 +21,116 @@
   </div>
 
   <main class="container">
-    <!-- Clean Editorial Page Header -->
-    <section class="page-intro">
-      <span class="pill-label">SEASON 2026–27 LINEUP</span>
-      <h1>Upcoming Club Events</h1>
-      <p>Pick a pass below—clicking Reserve Seat automatically selects the event for you.</p>
+    <section class="page-head">
+      <span class="badge">SEASON 2026–27 SCHEDULE</span>
+      <h1>Upcoming Events</h1>
+      <p>Filter by track and click any event to pre-fill your entry pass automatically.</p>
     </section>
 
-    <!-- Horizontal Ticket-Style Event List -->
-    <section class="ticket-list">
+    <!-- Interactive Category Filter Buttons -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Events (4)</button>
+      <button class="filter-btn" data-filter="tech">Tech</button>
+      <button class="filter-btn" data-filter="design">Design</button>
+      <button class="filter-btn" data-filter="strategy">Strategy &amp; Quiz</button>
+    </div>
+
+    <!-- 2-Column Events Grid -->
+    <section class="events-grid">
 
       <!-- Event 1 -->
-      <article class="event-ticket">
-        <div class="ticket-date">
-          <span class="day">14</span>
-          <span class="month">DEC</span>
-        </div>
-        <div class="ticket-body">
-          <span class="ticket-badge">PROBLEM SOLVING</span>
+      <article class="event-card" data-category="tech">
+        <div>
+          <div class="event-top">
+            <span class="cat-tag">TECH</span>
+            <span class="date-tag">14 Dec 2026</span>
+          </div>
           <h3>Logic League</h3>
           <p>
-            A timed challenge focused on logic puzzles, data structures, and
-            fast analytical thinking. Open to beginners and experienced coders alike.
+            A 2-hour algorithmic puzzle and coding sprint built for both
+            first-year beginners and seasoned problem solvers.
           </p>
-          <div class="ticket-meta">10:30 AM &bull; Central Lab 2 &bull; Solo Entry</div>
-          <details class="ticket-details">
-            <summary>Quick rules &amp; perks</summary>
-            <p>Duration: 2 hours. Any programming language allowed. Top 3 winners get merit certificates and club swag.</p>
-          </details>
+          <div class="meta-chips">
+            <span>&#128337; 10:30 AM</span>
+            <span>&#128205; Central Lab 2</span>
+            <span>&#128100; Solo</span>
+          </div>
         </div>
-        <div class="ticket-action">
-          <a href="register.html?event=Logic%20League" class="btn btn-primary">Reserve Seat &rarr;</a>
+        <div class="event-bottom">
+          <span class="seats-left">&#9679; 24 seats left</span>
+          <a href="register.html?event=Logic%20League" class="btn btn-primary">Get Pass &rarr;</a>
         </div>
       </article>
 
       <!-- Event 2 -->
-      <article class="event-ticket">
-        <div class="ticket-date">
-          <span class="day">21</span>
-          <span class="month">DEC</span>
-        </div>
-        <div class="ticket-body">
-          <span class="ticket-badge">DESIGN SPRINT</span>
+      <article class="event-card" data-category="design">
+        <div>
+          <div class="event-top">
+            <span class="cat-tag">DESIGN</span>
+            <span class="date-tag">21 Dec 2026</span>
+          </div>
           <h3>PixelCraft Studio</h3>
           <p>
-            Hands-on UI design session where participants redesign an everyday
-            campus app for better usability and clean visual hierarchy.
+            Hands-on UI/UX makeover sprint where participants redesign an
+            everyday campus app for better clarity and user flow.
           </p>
-          <div class="ticket-meta">2:00 PM &bull; Seminar Hall B &bull; Solo or Pair</div>
-          <details class="ticket-details">
-            <summary>Quick rules &amp; perks</summary>
-            <p>No prior design software experience needed. Bring a laptop or sketchpad; mentorship included during the sprint.</p>
-          </details>
+          <div class="meta-chips">
+            <span>&#128337; 2:00 PM</span>
+            <span>&#128205; Seminar Hall B</span>
+            <span>&#128101; Solo or Pair</span>
+          </div>
         </div>
-        <div class="ticket-action">
-          <a href="register.html?event=PixelCraft%20Studio" class="btn btn-primary">Reserve Seat &rarr;</a>
+        <div class="event-bottom">
+          <span class="seats-left">&#9679; 16 seats left</span>
+          <a href="register.html?event=PixelCraft%20Studio" class="btn btn-primary">Get Pass &rarr;</a>
         </div>
       </article>
 
       <!-- Event 3 -->
-      <article class="event-ticket">
-        <div class="ticket-date">
-          <span class="day">04</span>
-          <span class="month">JAN</span>
-        </div>
-        <div class="ticket-body">
-          <span class="ticket-badge">ENTREPRENEURSHIP</span>
+      <article class="event-card" data-category="strategy">
+        <div>
+          <div class="event-top">
+            <span class="cat-tag">STRATEGY</span>
+            <span class="date-tag">04 Jan 2027</span>
+          </div>
           <h3>Zero-to-One Pitch</h3>
           <p>
-            Spot a real student problem, craft a practical solution, and pitch
-            your idea in 3 crisp minutes to senior mentors and alumni judges.
+            Spot a real student problem, craft a smart solution, and pitch your
+            idea in 3 crisp minutes to mentors and alumni judges.
           </p>
-          <div class="ticket-meta">11:00 AM &bull; Main Auditorium &bull; Team of 1–3</div>
-          <details class="ticket-details">
-            <summary>Quick rules &amp; perks</summary>
-            <p>Maximum 5 slides per team followed by 2 minutes of Q&amp;A. Winning ideas receive project guidance from club leads.</p>
-          </details>
+          <div class="meta-chips">
+            <span>&#128337; 11:00 AM</span>
+            <span>&#128205; Main Auditorium</span>
+            <span>&#128101; Team of 1–3</span>
+          </div>
         </div>
-        <div class="ticket-action">
-          <a href="register.html?event=Zero-to-One%20Pitch" class="btn btn-primary">Reserve Seat &rarr;</a>
+        <div class="event-bottom">
+          <span class="seats-left">&#9679; 12 teams left</span>
+          <a href="register.html?event=Zero-to-One%20Pitch" class="btn btn-primary">Get Pass &rarr;</a>
         </div>
       </article>
 
       <!-- Event 4 -->
-      <article class="event-ticket">
-        <div class="ticket-date">
-          <span class="day">11</span>
-          <span class="month">JAN</span>
-        </div>
-        <div class="ticket-body">
-          <span class="ticket-badge">QUIZ &amp; STRATEGY</span>
+      <article class="event-card" data-category="strategy">
+        <div>
+          <div class="event-top">
+            <span class="cat-tag">STRATEGY</span>
+            <span class="date-tag">11 Jan 2027</span>
+          </div>
           <h3>BrainWave Arena</h3>
           <p>
-            A high-energy buzzer quiz mixing technology trends, logical riddles,
-            and creative rapid-fire rounds.
+            A fast-paced buzzer quiz mixing technology trends, logical riddles,
+            and creative rapid-fire elimination rounds.
           </p>
-          <div class="ticket-meta">4:00 PM &bull; Activity Room 1 &bull; Team of 2</div>
-          <details class="ticket-details">
-            <summary>Quick rules &amp; perks</summary>
-            <p>3 rounds: Written Prelims, Audio-Visual Connect, and Final Buzzer. Solo entrants can be paired at the venue.</p>
-          </details>
+          <div class="meta-chips">
+            <span>&#128337; 4:00 PM</span>
+            <span>&#128205; Activity Room 1</span>
+            <span>&#128101; Team of 2</span>
+          </div>
         </div>
-        <div class="ticket-action">
-          <a href="register.html?event=BrainWave%20Arena" class="btn btn-primary">Reserve Seat &rarr;</a>
+        <div class="event-bottom">
+          <span class="seats-left">&#9679; 19 seats left</span>
+          <a href="register.html?event=BrainWave%20Arena" class="btn btn-primary">Get Pass &rarr;</a>
         </div>
       </article>
 
@@ -131,8 +138,33 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 Lakshya Club. Designed for clarity, speed, and student leadership.</p>
+    <p>&copy; 2026 Lakshya Club &bull; Crafted for learners, builders, and leaders.</p>
   </footer>
+
+  <!-- Simple JS: Filter events by clicking category pills -->
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const eventCards = document.querySelectorAll(".event-card");
+
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        // Highlight active button
+        filterButtons.forEach(function (b) { b.classList.remove("active"); });
+        button.classList.add("active");
+
+        const selected = button.getAttribute("data-filter");
+
+        // Show matching cards, hide others
+        eventCards.forEach(function (card) {
+          if (selected === "all" || card.getAttribute("data-category") === selected) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>

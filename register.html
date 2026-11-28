@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Lakshya Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">LAKSHYA<span>.</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="register.html" class="active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Event Registration</h1>
+        <p>Fill out your details below to reserve your spot with Lakshya.</p>
+      </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="section">
+      <div class="container">
+        <div class="form-card">
+
+          <!-- Form -->
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="form-group">
+              <label for="branch">Department / Branch</label>
+              <input type="text" id="branch" placeholder="e.g., Computer Engineering" required>
+            </div>
+
+            <div class="form-group">
+              <label for="year">Year of Study</label>
+              <select id="year" required>
+                <option value="">-- Select your year --</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="event">Select Event</label>
+              <select id="event" required>
+                <option value="">-- Choose an event --</option>
+                <option value="CodeSprint 2026">CodeSprint 2026</option>
+                <option value="Design & Web Starter">Design & Web Starter</option>
+                <option value="Pitch Your Lakshya">Pitch Your Lakshya</option>
+                <option value="Tech & Logic Quiz Night">Tech & Logic Quiz Night</option>
+                <option value="General Club Membership">General Club Membership</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Complete Registration</button>
+          </form>
+
+          <!-- Confirmation Message (Shown by JavaScript after submit) -->
+          <div id="successMessage" class="success-box">
+            <h2>Registration Confirmed!</h2>
+            <p id="confirmText"></p>
+            <button type="button" class="btn btn-primary" onclick="window.location.reload()">
+              Register Another Response
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Lakshya Club. Built for learners, builders, and leaders.</p>
+  </footer>
+
+  <!-- Simple JavaScript to handle form submission cleanly -->
+  <script>
+    const form = document.getElementById("registerForm");
+    const successBox = document.getElementById("successMessage");
+    const confirmText = document.getElementById("confirmText");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // Prevents the page from refreshing
+
+      const userName = document.getElementById("name").value;
+      const selectedEvent = document.getElementById("event").value;
+
+      confirmText.textContent =
+        "Thank you, " + userName + "! Your spot for " + selectedEvent + " has been recorded.";
+
+      form.style.display = "none";
+      successBox.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>

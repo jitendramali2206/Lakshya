@@ -8,116 +8,130 @@
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="logo">LAKSHYA<span>.</span></a>
+  <!-- Floating Navigation Bar -->
+  <div class="nav-wrapper">
+    <header class="navbar">
+      <a href="index.html" class="logo">LAKSHYA<span>//</span></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="events.html" class="active">Events</a>
         <a href="register.html">Register</a>
       </nav>
-    </div>
-  </header>
+    </header>
+  </div>
 
-  <main>
-    <!-- Page Header -->
-    <section class="page-header">
-      <div class="container">
-        <h1>Upcoming Events</h1>
-        <p>Pick an event, sharpen your skills, and be part of the action.</p>
-      </div>
+  <main class="container">
+    <!-- Clean Editorial Page Header -->
+    <section class="page-intro">
+      <span class="pill-label">SEASON 2026–27 LINEUP</span>
+      <h1>Upcoming Club Events</h1>
+      <p>Pick a pass below—clicking Reserve Seat automatically selects the event for you.</p>
     </section>
 
-    <!-- Events List -->
-    <section class="section">
-      <div class="container">
-        <div class="grid">
+    <!-- Horizontal Ticket-Style Event List -->
+    <section class="ticket-list">
 
-          <!-- Event 1 -->
-          <div class="card">
-            <div>
-              <span class="tag">COMPETITION</span>
-              <h3>CodeSprint 2026</h3>
-              <p>
-                A 3-hour logic and problem-solving contest designed for both
-                beginners and seasoned coders. Solo participation.
-              </p>
-            </div>
-            <div>
-              <div class="event-meta">
-                <div><strong>Date:</strong> 12 December 2026</div>
-                <div><strong>Venue:</strong> Main Computer Lab</div>
-              </div>
-              <a href="register.html" class="btn btn-primary btn-full">Register for Event</a>
-            </div>
-          </div>
-
-          <!-- Event 2 -->
-          <div class="card">
-            <div>
-              <span class="tag">WORKSHOP</span>
-              <h3>Design & Web Starter</h3>
-              <p>
-                Learn how modern websites are planned, designed, and launched
-                live on the internet from scratch in one afternoon.
-              </p>
-            </div>
-            <div>
-              <div class="event-meta">
-                <div><strong>Date:</strong> 19 December 2026</div>
-                <div><strong>Venue:</strong> Seminar Hall B</div>
-              </div>
-              <a href="register.html" class="btn btn-primary btn-full">Register for Event</a>
-            </div>
-          </div>
-
-          <!-- Event 3 -->
-          <div class="card">
-            <div>
-              <span class="tag">INNOVATION</span>
-              <h3>Pitch Your Lakshya</h3>
-              <p>
-                Got a campus or startup idea? Present your solution in 5 minutes
-                in front of a panel and win mentorship and exciting prizes.
-              </p>
-            </div>
-            <div>
-              <div class="event-meta">
-                <div><strong>Date:</strong> 26 December 2026</div>
-                <div><strong>Venue:</strong> Auditorium</div>
-              </div>
-              <a href="register.html" class="btn btn-primary btn-full">Register for Event</a>
-            </div>
-          </div>
-
-          <!-- Event 4 -->
-          <div class="card">
-            <div>
-              <span class="tag">COMMUNITY</span>
-              <h3>Tech & Logic Quiz Night</h3>
-              <p>
-                A fast-paced team quiz blending technology, puzzles, and general
-                awareness. Form a team of two or join solo.
-              </p>
-            </div>
-            <div>
-              <div class="event-meta">
-                <div><strong>Date:</strong> 2 January 2027</div>
-                <div><strong>Venue:</strong> Activity Center</div>
-              </div>
-              <a href="register.html" class="btn btn-primary btn-full">Register for Event</a>
-            </div>
-          </div>
-
+      <!-- Event 1 -->
+      <article class="event-ticket">
+        <div class="ticket-date">
+          <span class="day">14</span>
+          <span class="month">DEC</span>
         </div>
-      </div>
+        <div class="ticket-body">
+          <span class="ticket-badge">PROBLEM SOLVING</span>
+          <h3>Logic League</h3>
+          <p>
+            A timed challenge focused on logic puzzles, data structures, and
+            fast analytical thinking. Open to beginners and experienced coders alike.
+          </p>
+          <div class="ticket-meta">10:30 AM &bull; Central Lab 2 &bull; Solo Entry</div>
+          <details class="ticket-details">
+            <summary>Quick rules &amp; perks</summary>
+            <p>Duration: 2 hours. Any programming language allowed. Top 3 winners get merit certificates and club swag.</p>
+          </details>
+        </div>
+        <div class="ticket-action">
+          <a href="register.html?event=Logic%20League" class="btn btn-primary">Reserve Seat &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Event 2 -->
+      <article class="event-ticket">
+        <div class="ticket-date">
+          <span class="day">21</span>
+          <span class="month">DEC</span>
+        </div>
+        <div class="ticket-body">
+          <span class="ticket-badge">DESIGN SPRINT</span>
+          <h3>PixelCraft Studio</h3>
+          <p>
+            Hands-on UI design session where participants redesign an everyday
+            campus app for better usability and clean visual hierarchy.
+          </p>
+          <div class="ticket-meta">2:00 PM &bull; Seminar Hall B &bull; Solo or Pair</div>
+          <details class="ticket-details">
+            <summary>Quick rules &amp; perks</summary>
+            <p>No prior design software experience needed. Bring a laptop or sketchpad; mentorship included during the sprint.</p>
+          </details>
+        </div>
+        <div class="ticket-action">
+          <a href="register.html?event=PixelCraft%20Studio" class="btn btn-primary">Reserve Seat &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Event 3 -->
+      <article class="event-ticket">
+        <div class="ticket-date">
+          <span class="day">04</span>
+          <span class="month">JAN</span>
+        </div>
+        <div class="ticket-body">
+          <span class="ticket-badge">ENTREPRENEURSHIP</span>
+          <h3>Zero-to-One Pitch</h3>
+          <p>
+            Spot a real student problem, craft a practical solution, and pitch
+            your idea in 3 crisp minutes to senior mentors and alumni judges.
+          </p>
+          <div class="ticket-meta">11:00 AM &bull; Main Auditorium &bull; Team of 1–3</div>
+          <details class="ticket-details">
+            <summary>Quick rules &amp; perks</summary>
+            <p>Maximum 5 slides per team followed by 2 minutes of Q&amp;A. Winning ideas receive project guidance from club leads.</p>
+          </details>
+        </div>
+        <div class="ticket-action">
+          <a href="register.html?event=Zero-to-One%20Pitch" class="btn btn-primary">Reserve Seat &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Event 4 -->
+      <article class="event-ticket">
+        <div class="ticket-date">
+          <span class="day">11</span>
+          <span class="month">JAN</span>
+        </div>
+        <div class="ticket-body">
+          <span class="ticket-badge">QUIZ &amp; STRATEGY</span>
+          <h3>BrainWave Arena</h3>
+          <p>
+            A high-energy buzzer quiz mixing technology trends, logical riddles,
+            and creative rapid-fire rounds.
+          </p>
+          <div class="ticket-meta">4:00 PM &bull; Activity Room 1 &bull; Team of 2</div>
+          <details class="ticket-details">
+            <summary>Quick rules &amp; perks</summary>
+            <p>3 rounds: Written Prelims, Audio-Visual Connect, and Final Buzzer. Solo entrants can be paired at the venue.</p>
+          </details>
+        </div>
+        <div class="ticket-action">
+          <a href="register.html?event=BrainWave%20Arena" class="btn btn-primary">Reserve Seat &rarr;</a>
+        </div>
+      </article>
+
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
-    <p>&copy; 2026 Lakshya Club. Built for learners, builders, and leaders.</p>
+    <p>&copy; 2026 Lakshya Club. Designed for clarity, speed, and student leadership.</p>
   </footer>
 
 </body>

@@ -8,10 +8,10 @@
 </head>
 <body>
 
-  <!-- Floating Navigation Bar -->
-  <div class="nav-wrapper">
+  <!-- Floating Glass Navbar -->
+  <div class="nav-wrap">
     <header class="navbar">
-      <a href="index.html" class="logo">LAKSHYA<span>//</span></a>
+      <a href="index.html" class="logo">LAKSHYA<span>.</span></a>
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="events.html">Events</a>
@@ -21,43 +21,15 @@
   </div>
 
   <main class="container">
-    <!-- Clean Editorial Page Header -->
-    <section class="page-intro">
-      <span class="pill-label">INSTANT ENTRY PASS</span>
-      <h1>Reserve Your Spot</h1>
-      <p>Complete your details below to receive an instant Lakshya confirmation pass.</p>
+    <section class="page-head">
+      <span class="badge">INSTANT REGISTRATION</span>
+      <h1>Generate Your Entry Pass</h1>
+      <p>Watch your Lakshya pass update live as you type your details below.</p>
     </section>
 
-    <!-- 2-Column Split Registration Layout -->
-    <section class="register-layout">
-
-      <!-- Left Dark Info Sidebar -->
-      <aside class="info-panel">
-        <h2>Why Register Early?</h2>
-        <p>Seats for lab sessions and workshops fill up fast across departments.</p>
-
-        <ul class="perk-list">
-          <li>
-            <strong>Zero Registration Fee</strong>
-            Open to students from all branches and academic years.
-          </li>
-          <li>
-            <strong>Instant Digital Pass</strong>
-            Get a unique confirmation ID right after submitting the form.
-          </li>
-          <li>
-            <strong>Verified Certificates</strong>
-            All attendees receive participation e-certificates after the event.
-          </li>
-        </ul>
-
-        <div class="contact-note">
-          Questions? Reach out at <strong>lakshya.club@campus.edu</strong>
-        </div>
-      </aside>
-
-      <!-- Right Form Card -->
-      <div class="form-panel">
+    <section class="register-grid">
+      <!-- Left: Registration Form -->
+      <div class="form-box">
         <form id="registerForm">
           <div class="form-group">
             <label for="name">Full Name</label>
@@ -69,7 +41,6 @@
               <label for="email">Email Address</label>
               <input type="email" id="email" placeholder="you@example.com" required>
             </div>
-
             <div class="form-group">
               <label for="phone">Phone Number</label>
               <input type="tel" id="phone" placeholder="10-digit mobile number" required>
@@ -81,7 +52,6 @@
               <label for="branch">Department / Branch</label>
               <input type="text" id="branch" placeholder="e.g., Computer Engineering" required>
             </div>
-
             <div class="form-group">
               <label for="year">Year of Study</label>
               <select id="year" required>
@@ -95,9 +65,9 @@
           </div>
 
           <div class="form-group">
-            <label for="event">Choose Event</label>
+            <label for="event">Select Event</label>
             <select id="event" required>
-              <option value="">-- Select an event --</option>
+              <option value="">-- Choose an event --</option>
               <option value="Logic League">Logic League (14 Dec)</option>
               <option value="PixelCraft Studio">PixelCraft Studio (21 Dec)</option>
               <option value="Zero-to-One Pitch">Zero-to-One Pitch (04 Jan)</option>
@@ -106,55 +76,104 @@
             </select>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Generate My Entry Pass</button>
+          <button type="submit" class="btn btn-primary btn-full">Confirm &amp; Lock Pass</button>
         </form>
 
-        <!-- Digital Confirmation Pass (Shown after submit) -->
-        <div id="passBox" class="pass-box">
-          <div id="passId" class="pass-id">PASS #LKS-0000</div>
-          <h2>You're on the List!</h2>
-          <p id="passMessage"></p>
-          <button type="button" class="btn btn-dark" onclick="window.location.href='register.html'">
-            Register for Another Event
+        <!-- Shown after form submission -->
+        <div id="successPanel" class="success-panel">
+          <h2>&#10004; Registration Confirmed!</h2>
+          <p>Your official Lakshya digital entry pass is ready on the right. Take a screenshot for event check-in.</p>
+          <button type="button" class="btn btn-ghost" onclick="window.location.href='register.html'">
+            Register Another Response
           </button>
         </div>
       </div>
 
+      <!-- Right: Live Updating Digital Pass -->
+      <aside id="livePass" class="live-pass">
+        <div class="pass-header">
+          <span class="pass-brand">LAKSHYA PASS</span>
+          <span id="passStatus" class="pass-status">LIVE PREVIEW</span>
+        </div>
+
+        <div class="pass-field">
+          <small>Attendee Name</small>
+          <strong id="previewName">Your Name Here</strong>
+        </div>
+
+        <div class="pass-field">
+          <small>Selected Event</small>
+          <strong id="previewEvent">Choose an event</strong>
+        </div>
+
+        <div class="pass-field">
+          <small>Department &amp; Year</small>
+          <strong id="previewMeta">Branch &bull; Year</strong>
+        </div>
+
+        <div class="pass-code">
+          <span>PASS ID</span>
+          <span id="previewId">#LKS-PENDING</span>
+        </div>
+      </aside>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Lakshya Club. Designed for clarity, speed, and student leadership.</p>
+    <p>&copy; 2026 Lakshya Club &bull; Crafted for learners, builders, and leaders.</p>
   </footer>
 
-  <!-- Small JavaScript: Auto-selects event from URL & creates Digital Pass -->
+  <!-- Simple JS: Live Pass Preview + URL Auto-Fill + Confirmation -->
   <script>
-    // 1. Auto-select event if user came from a specific event button
+    const nameInput = document.getElementById("name");
+    const branchInput = document.getElementById("branch");
+    const yearInput = document.getElementById("year");
+    const eventInput = document.getElementById("event");
+
+    const previewName = document.getElementById("previewName");
+    const previewEvent = document.getElementById("previewEvent");
+    const previewMeta = document.getElementById("previewMeta");
+    const previewId = document.getElementById("previewId");
+    const passStatus = document.getElementById("passStatus");
+    const livePass = document.getElementById("livePass");
+
+    // Update the Digital Pass live whenever the user types or selects
+    function updatePass() {
+      previewName.textContent = nameInput.value || "Your Name Here";
+      previewEvent.textContent = eventInput.value || "Choose an event";
+
+      const branchText = branchInput.value || "Branch";
+      const yearText = yearInput.value || "Year";
+      previewMeta.textContent = branchText + " • " + yearText;
+    }
+
+    nameInput.addEventListener("input", updatePass);
+    branchInput.addEventListener("input", updatePass);
+    yearInput.addEventListener("change", updatePass);
+    eventInput.addEventListener("change", updatePass);
+
+    // Auto-select event if user clicked "Get Pass" from Events or Home page
     const params = new URLSearchParams(window.location.search);
     const chosenEvent = params.get("event");
     if (chosenEvent) {
-      document.getElementById("event").value = chosenEvent;
+      eventInput.value = chosenEvent;
+      updatePass();
     }
 
-    // 2. Handle form submission without reloading the page
+    // Lock the pass when form is submitted
     const form = document.getElementById("registerForm");
-    const passBox = document.getElementById("passBox");
-    const passId = document.getElementById("passId");
-    const passMessage = document.getElementById("passMessage");
+    const successPanel = document.getElementById("successPanel");
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      const name = document.getElementById("name").value;
-      const eventName = document.getElementById("event").value;
       const randomNum = Math.floor(1000 + Math.random() * 9000);
-
-      passId.textContent = "PASS #LKS-" + randomNum;
-      passMessage.textContent =
-        "Confirmed for " + name + " — Seat reserved for " + eventName + ".";
+      previewId.textContent = "#LKS-" + randomNum;
+      passStatus.textContent = "CONFIRMED ✓";
+      livePass.classList.add("confirmed");
 
       form.style.display = "none";
-      passBox.style.display = "block";
+      successPanel.style.display = "block";
     });
   </script>
 
